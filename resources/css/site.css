@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-body: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+
+    --color-rose-50: #fff5f8;
+    --color-rose-100: #fde8ef;
+    --color-rose-200: #fbd0df;
+    --color-rose-300: #f5a8c4;
+    --color-rose-400: #ec7aa3;
+    --color-rose-500: #df5284;
+    --color-rose-600: #c93566;
+    --color-gold-400: #d4b56a;
+    --color-gold-500: #c9a962;
+    --color-gold-600: #a8863f;
+    --color-lilac-100: #f3eef8;
+    --color-lilac-200: #e8dff2;
+    --color-cream: #fffbf7;
+    --color-ink: #3d2c3a;
+    --color-muted: #7a6674;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-cream text-ink font-[family-name:var(--font-body)] antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-[family-name:var(--font-display)] font-semibold tracking-tight text-ink;
+    }
+}
+
+@layer components {
+    .site-container {
+        @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .site-heading {
+        @apply font-[family-name:var(--font-display)] text-4xl sm:text-5xl leading-tight;
+    }
+
+    .site-subheading {
+        @apply text-lg text-muted max-w-2xl;
+    }
+
+    .site-btn,
+    .site-btn-primary,
+    .site-btn-outline {
+        @apply inline-flex items-center justify-center rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200;
+    }
+
+    .site-btn-primary {
+        @apply bg-rose-500 text-white shadow-md shadow-rose-200 hover:bg-rose-600 hover:shadow-lg;
+    }
+
+    .site-btn-outline {
+        @apply border border-rose-200 bg-white/80 text-rose-600 hover:border-rose-300 hover:bg-rose-50;
+    }
+
+    .site-card {
+        @apply overflow-hidden rounded-2xl border border-rose-100 bg-white/90 shadow-sm shadow-rose-100/50 backdrop-blur-sm transition hover:-translate-y-0.5 hover:shadow-md;
+    }
+
+    .theme-badge {
+        @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide;
+    }
+
+    .theme-bun {
+        @apply bg-rose-100 text-rose-600;
+    }
+
+    .theme-miracles {
+        @apply bg-lilac-200 text-purple-700;
+    }
+
+    .theme-sermons {
+        @apply bg-amber-100 text-amber-800;
+    }
+
+    .prose-elfino {
+        @apply text-base leading-relaxed text-ink/90;
+    }
+
+    .prose-elfino p {
+        @apply mb-4;
+    }
+
+    .prose-elfino h2 {
+        @apply mt-8 mb-3 font-[family-name:var(--font-display)] text-3xl text-rose-600;
+    }
+
+    .prose-elfino h3 {
+        @apply mt-6 mb-2 font-[family-name:var(--font-display)] text-2xl text-ink;
+    }
+
+    .prose-elfino ul,
+    .prose-elfino ol {
+        @apply mb-4 ml-6 space-y-2;
+    }
+
+    .prose-elfino ul {
+        @apply list-disc;
+    }
+
+    .prose-elfino ol {
+        @apply list-decimal;
+    }
+
+    .prose-elfino blockquote {
+        @apply my-6 border-l-4 border-rose-200 bg-rose-50/60 px-4 py-3 italic text-muted;
+    }
+
+    .prose-elfino a {
+        @apply font-semibold text-rose-600 underline underline-offset-4 hover:text-rose-700;
+    }
+
+    .prose-elfino strong {
+        @apply font-semibold text-ink;
+    }
+
+    .cross-divider {
+        @apply mx-auto my-8 flex items-center justify-center gap-3 text-gold-500;
+    }
+
+    .cross-divider::before,
+    .cross-divider::after {
+        content: '';
+        @apply h-px w-16 bg-gradient-to-r from-transparent via-gold-400 to-transparent;
+    }
+}
